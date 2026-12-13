@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "PesaPulse Cloud — Money & 365 Savings",
+  "short_name": "PesaPulse",
+  "description": "Track M-Pesa and cash spending, budgets, Fuliza debt and goals, plus the 365-day adaptive savings tracker.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
