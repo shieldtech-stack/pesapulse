@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
 
-  allowedDevOrigins: ["100.126.45.78"],
+  allowedDevOrigins: ["100.126.45.78", "127.0.0.1", "localhost"],
 
   cacheComponents: true,
   partialPrefetching: true,

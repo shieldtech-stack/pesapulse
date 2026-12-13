@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase";
+import { supabase, supabaseEnvMissing } from "@/lib/supabase";
 import {
   DEFAULT_CATEGORY_BUDGETS,
   EXPENSE_CATEGORIES,
@@ -89,6 +89,11 @@ export default function Home() {
     setTxDate(t);
     setTrDate(t);
     setRecDue(t);
+
+    if (supabaseEnvMissing) {
+      setAuthLoading(false);
+      return;
+    }
 
     supabase.auth.getUser().then(({ data }) => {
       setUser(data.user ?? null);
@@ -463,6 +468,15 @@ export default function Home() {
         <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
           <h1 className="text-2xl font-bold">PesaPulse Cloud</h1>
           <p className="text-sm text-slate-400">Sync Cash, M-Pesa, Transfers, Fuliza & Savings Goals across all devices.</p>
+          {supabaseEnvMissing ? (
+            <div className="rounded-xl border border-amber-800 bg-amber-950/50 p-3 space-y-2">
+              <p className="text-sm font-semibold text-amber-200">Supabase is not set up</p>
+              <p className="text-xs text-amber-100/90">
+                Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to
+                your hosting settings for all environments, then redeploy.
+              </p>
+            </div>
+          ) : (
           <form onSubmit={handleAuth} className="space-y-3">
             <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm" />
             <input type="password" required minLength={6} placeholder="Password (min 6 chars)" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm" />
@@ -470,10 +484,13 @@ export default function Home() {
               {authMode === "login" ? "Sign In" : "Create Account"}
             </button>
           </form>
+          )}
           {authMsg && <p className="text-xs text-amber-300">{authMsg}</p>}
-          <button onClick={() => setAuthMode(authMode === "login" ? "signup" : "login")} className="text-xs text-sky-400 hover:underline">
-            {authMode === "login" ? "Need an account? Sign up" : "Already have an account? Sign in"}
-          </button>
+          {!supabaseEnvMissing && (
+            <button onClick={() => setAuthMode(authMode === "login" ? "signup" : "login")} className="text-xs text-sky-400 hover:underline">
+              {authMode === "login" ? "Need an account? Sign up" : "Already have an account? Sign in"}
+            </button>
+          )}
         </div>
       </div>
     );
