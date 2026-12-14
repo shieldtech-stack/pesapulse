@@ -7,6 +7,9 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["finance", "productivity"],
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
